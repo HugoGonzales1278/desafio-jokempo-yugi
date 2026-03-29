@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yu-Gi-Oh! Ultimate Duel</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<video id="bg-video" autoplay muted playsinline style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;">
+    <source src="./video/Return of the pharaoh - Yu-Gi-Oh! _ The Dark Side of Dimensions.mp4" type="">
+</video>
+<div id="particles"></div>
+<div class="bg-grid"></div>
+<div class="bg-radials"></div>
+
+<div class="app">
+  <!-- HEADER -->
+  <header>
+    <h1>⚔️ YU-GI-OH! ULTIMATE DUEL ⚔️</h1>
+    <p>🎮 Jokenpô Edition — Prepare-se para duelar!</p>
+  </header>
+
+  <!-- MAIN GRID -->
+  <div class="game-grid">
+
+    <!-- ── LEFT: SCOREBOARD ── -->
+    <div class="left-panel">
+
+      <!-- P1 Score -->
+      <div class="score-section">
+        <h3 class="p1-title">👤 JOGADOR 1</h3>
+        <div class="stat-row">
+          <span class="stat-label">Vitórias</span>
+          <span class="stat-value wins" id="p1Wins">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Derrotas</span>
+          <span class="stat-value losses" id="p1Losses">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Empates</span>
+          <span class="stat-value draws" id="p1Draws">0</span>
+        </div>
+      </div>
+
+      <!-- P2 Score -->
+      <div class="score-section">
+        <h3 class="p2-title">🤖 JOGADOR 2</h3>
+        <div class="stat-row">
+          <span class="stat-label">Vitórias</span>
+          <span class="stat-value wins" id="p2Wins">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Derrotas</span>
+          <span class="stat-value losses" id="p2Losses">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Empates</span>
+          <span class="stat-value draws" id="p2Draws">0</span>
+        </div>
+      </div>
+
+      <!-- History -->
+      <div class="history-panel">
+        <h3>📜 HISTÓRICO</h3>
+        <ul id="historyList"></ul>
+      </div>
+
+    </div>
+
+    <!-- ── RIGHT: BATTLE ARENA ── -->
+    <div class="right-panel">
+
+      <!-- PLAYER 1 (top) -->
+      <div class="player-zone p1-zone">
+        <p class="zone-label">🃏 Escolha sua carta</p>
+        <div class="zone-cards" id="p1Cards">
+          <div class="game-card" data-tip="Pedra ✊ — Monstro derrota Armadilha" onclick="selectCard('rock',this)">
+            <div class="card-inner">
+              <span class="card-emoji">🐉</span>
+              <div class="card-name">MONSTRO</div>
+              <div class="card-sub">Pedra ✊</div>
+            </div>
+          </div>
+          <div class="game-card" data-tip="Papel 📄 — Magia derrota Monstro" onclick="selectCard('paper',this)">
+            <div class="card-inner">
+              <span class="card-emoji">✨</span>
+              <div class="card-name">MAGIA</div>
+              <div class="card-sub">Papel 📄</div>
+            </div>
+          </div>
+          <div class="game-card" data-tip="Tesoura ✂️ — Armadilha derrota Magia" onclick="selectCard('scissors',this)">
+            <div class="card-inner">
+              <span class="card-emoji">⚙️</span>
+              <div class="card-name">ARMADILHA</div>
+              <div class="card-sub">Tesoura ✂️</div>
+            </div>
+          </div>
+        </div>
+        <!-- P1 chosen card display -->
+        <div id="p1Result" style="display:none"></div>
+        <!-- Action Buttons -->
+        <div class="action-bar">
+          <button class="btn btn-duel" id="duelBtn" disabled onclick="battle()">⚔️ DUELAR!</button>
+          <button class="btn btn-reset" onclick="resetGame()">🔄 REINICIAR</button>
+        </div>
+      </div>
+
+      <!-- VS BAR (center) -->
+      <div class="vs-bar">
+        <div class="vs-line"></div>
+        <div class="vs-symbol">VS</div>
+        <div class="vs-line"></div>
+        <div class="result-banner" id="resultBanner"></div>
+        <div class="vs-line"></div>
+      </div>
+
+      <!-- PLAYER 2 (bottom) -->
+      <div class="player-zone p2-zone">
+        <p class="zone-label">🤖 Carta da IA</p>
+        <div id="p2Result">
+          <div class="idle-placeholder"><p>Aguardando duelo...</p></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="yugioh-arrojado.js"></script>
+</body>
+</html>
